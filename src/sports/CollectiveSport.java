@@ -21,4 +21,8 @@ public class CollectiveSport extends Sport {
 	public String toString() {
 		return super.toString() + " | collective sport | number of players per team : between " + this.maxPlayers + " and " + this.maxPlayers;
 	}
+  @Override
+  public boolean isIndividual() {
+    return false;
+  }
 }

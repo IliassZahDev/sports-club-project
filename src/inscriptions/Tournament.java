@@ -12,6 +12,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.HashMap;
 
+import sports.Match;
 import sports.Sport;
 
 public class Tournament implements Billable {
@@ -130,7 +131,7 @@ public class Tournament implements Billable {
   @Override
   public void register(Participant participant) {
     this.participants.add(participant);
-    this.standings.put(participant, 0);
+    this.standings.put(participant, 0.0);
   }
 
   @Override
@@ -147,17 +148,23 @@ public class Tournament implements Billable {
   }
 
   public void addMatch(Match match) {
+    if (!this.sport.equals(match.getSport())) return;
+
     this.matches.add(match);
-    if(match.secondOponent == null){
-      standings.replace(match.firstOponent , standings.get(match.firstOponent) + match.result);
+
+    Participant participant = match.getParticipant();
+    Participant opponentParticipant = match.getOpponentParticipant();
+
+    if(opponentParticipant == null){
+      standings.replace(participant , standings.get(participant) + match.result);
     }else{
       if(match.result == 0){
-        standings.replace(match.firstOponent , standings.get(match.firstOponent) + 1);
-        standings.replace(match.secondOponent , standings.get(match.secondOponent) + 1);
+        standings.replace(participant , standings.get(participant) + 1);
+        standings.replace(opponentParticipant , standings.get(opponentParticipant) + 1);
       }else if(match.result == 1){
-        standings.replace(match.firstOponent , standings.get(match.firstOponent) + 3);
+        standings.replace(participant , standings.get(participant) + 3);
       }else{
-        standings.replace(match.secondOponent , standings.get(match.secondOponent) + 3);
+        standings.replace(opponentParticipant , standings.get(opponentParticipant) + 3);
       }
     }
   }

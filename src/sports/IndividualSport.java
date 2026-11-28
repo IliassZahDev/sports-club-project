@@ -14,6 +14,10 @@ public class IndividualSport extends Sport {
 
 	@Override
 	public String toString() {
-		return super.toString() + " | individual sport | " + (this.requiresOpponent ? "requires": "does not require") + " an opponent";
+    return super.toString() + " | individual sport | " + (this.requiresOpponent ? "requires": "does not require") + " an opponent";
 	}
+  @Override
+  public boolean isIndividual() {
+    return true;
+  }
 }
