@@ -1,39 +1,55 @@
 package people;
 
+import inscriptions.Subscription;
 import java.util.Date;
 
-public class Adherent extends Person {
-	private int lisenceCode;
-	private Date subscriptionExpirationDate;
-	private String subscriptionType;
-	static int lisenceCodeCounter = 0;
+public class Adherent extends ClubMember implements Member {
+	private Subscription subscription;
+	private Date subscriptionStartDate = new Date();
 	
-	public Adherent(String lastName, String firstName, String email, int lisenceCode, Date subscriptionExpirationDate, String subscriptionType) {
+	public Adherent(String lastName, String firstName, String email, Subscription subscription) {
 		super(lastName, firstName, email);
-		this.lisenceCode = ++lisenceCodeCounter;
-		this.subscriptionExpirationDate = subscriptionExpirationDate;
-		this.subscriptionType = subscriptionType;
+		this.subscription = subscription;
+		super.setMembershipId(Integer.toString(++adherentCount));
+		super.setMembershipId("ADH" + super.getMembershipId());
+	}
+
+	public Subscription getSubscription() {
+		return subscription;
 	}
 	
-	public int getLisenceCode() {
-		return this.lisenceCode;
-	}
-		
-	public String getSubscriptionExpirationDate() {
-		return this.subscriptionExpirationDate.getDay() + "/" + this.subscriptionExpirationDate.getMonth() + "/" + this.subscriptionExpirationDate.getYear();
+	public void setSubscription(Subscription subscription) {
+		this.subscription = subscription;
 	}
 
-	public String getSubscriptionType() {
-		return subscriptionType;
+	public Date getSubscriptionStartDate() {
+		return subscriptionStartDate;
 	}
 
-	public void setSubscriptionExpirationDate(Date subscriptionExpirationDate) {
-		this.subscriptionExpirationDate = subscriptionExpirationDate;
-	}
-	
-	public void setSubscriptionType(String subscriptionType) {
-		this.subscriptionType = subscriptionType;
+	public void setSubscriptionStartDate(Date date){
+		this.subscriptionStartDate=null;
 	}
 
+	@Override 
+	public String getMemberName() {
+		return this.getFirstName() + " " + this.getLastName();
+	}
+
+	@Override
+	public String getMemberEmail() {
+		return this.getEmail();
+	}	
+
+	@Override
+	public void renewMembership(Object details) {// details : newSubscriptionType
+		this.subscriptionStartDate = new Date();
+		this.subscription = (Subscription) details; 
+	}
+
+	@Override
+	public void cancelMembership() {
+		this.subscription = null;
+		this.subscriptionStartDate = null;
+	}
 	
 }
