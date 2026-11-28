@@ -1,6 +1,9 @@
 package inscriptions;
 
 import java.util.Set;
+
+import participants.Participant;
+
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -151,7 +154,7 @@ public class Tournament implements Billable {
       if(match.result == 0){
         standings.replace(match.firstOponent , standings.get(match.firstOponent) + 1);
         standings.replace(match.secondOponent , standings.get(match.secondOponent) + 1);
-      }else if(result == 1){
+      }else if(match.result == 1){
         standings.replace(match.firstOponent , standings.get(match.firstOponent) + 3);
       }else{
         standings.replace(match.secondOponent , standings.get(match.secondOponent) + 3);

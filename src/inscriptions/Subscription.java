@@ -1,5 +1,6 @@
 package inscriptions;
 
+import participants.Participant;
 import people.Adherent;
 
 public class Subscription implements Billable {
