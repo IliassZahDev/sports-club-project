@@ -1,22 +1,15 @@
 package people;
 
-public class Person {
-	private int id;
+public abstract class Person {
 	private String lastName;
 	private String firstName;
 	private String email;
-	static int idCounter=0;
 	
 	public Person(String lastName, String firstName, String email) {
-		this.id = ++idCounter;
 		this.lastName = lastName.toUpperCase();
 		this.firstName = firstName;
 	}
-	
-	public int getId() {
-		return this.id;
-	}
-	
+
 	public String getLastName() {
 		return this.lastName;
 	}
@@ -43,6 +36,6 @@ public class Person {
 	
 	@Override
 	public String toString() {
-		return id + " | " + lastName + " | " + firstName + " | email: " + email; 
+		return lastName + " | " + firstName + " | email: " + email; 
 	}
 }
