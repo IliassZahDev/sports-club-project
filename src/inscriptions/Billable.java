@@ -1,9 +1,7 @@
 package inscriptions;
 
 public interface Billable {
-  
-  void register(Participant participant); 
-  double getRegistrationFee();
-  void setRegistrationFee(double registrationFee);
+  void register(Participant participant);
+  void cancelRegistration(Participant participant);
   double getTotalIncome();
 }

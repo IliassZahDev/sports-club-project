@@ -1,5 +1,6 @@
 package people;
 
+import inscriptions.Subscription;
 import java.util.Date;
 
 public class Adherent extends ClubMember implements Member {
@@ -21,30 +22,34 @@ public class Adherent extends ClubMember implements Member {
 		this.subscription = subscription;
 	}
 
-    public Date getSubscriptionStartDate() {
-        return subscriptionStartDate;
-    }
+	public Date getSubscriptionStartDate() {
+		return subscriptionStartDate;
+	}
 
-		@Override 
-		public String getMemberName() {
-			return this.getFirstName() + " " + this.getLastName();
-		}
+	public void setSubscriptionStartDate(Date date){
+		this.subscriptionStartDate=null;
+	}
 
-		@Override
-		public String getMemberEmail() {
-			return this.getEmail();
-		}	
+	@Override 
+	public String getMemberName() {
+		return this.getFirstName() + " " + this.getLastName();
+	}
 
-		@Override
-		public void renewMembership(String details) {// details : "newSubscriptionType"
-			this.subscriptionStartDate = new Date();
-			this.subscription = Subscription.valueOf(details); 
-		}
+	@Override
+	public String getMemberEmail() {
+		return this.getEmail();
+	}	
 
-		@Override
-		public void cancelMembership() {
-			this.subscription = null;
-			this.subscriptionStartDate = null;
-		}
+	@Override
+	public void renewMembership(Object details) {// details : newSubscriptionType
+		this.subscriptionStartDate = new Date();
+		this.subscription = (Subscription) details; 
+	}
+
+	@Override
+	public void cancelMembership() {
+		this.subscription = null;
+		this.subscriptionStartDate = null;
+	}
 	
 }

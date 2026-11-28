@@ -1,8 +1,8 @@
 package people;
 
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.Date;
 import sports.Sport;
 
 public class Trainer extends ClubMember implements Member {
@@ -57,13 +57,20 @@ public class Trainer extends ClubMember implements Member {
 	}
 
 	@Override
-	public void renewMembership(String details) {// details : "newSalary; extensionDurationInDays"
-		String[] parts = details.split(";");
+	public void renewMembership(Object details) {// newSalary in MAD; extensionDuration in days
+		String[] parts =((String) details).split(";");
 		int newSalary = Integer.parseInt(parts[0]);
 		int extensionDurationInDays = Integer.parseInt(parts[1]);
 		this.salary = newSalary;
 		this.contractStartDate = new Date();
 		this.contractDuration = new Date(this.contractStartDate.getTime() + extensionDurationInDays * 24 * 60 * 60 * 1000);
+	}
+
+	@Override 
+	public void cancelMembership(){
+		this.setSalary(0);
+		this.contractStartDate = null;
+		this.contractDuration = null;
 	}
 	
 }

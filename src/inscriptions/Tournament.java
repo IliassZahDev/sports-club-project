@@ -2,8 +2,10 @@ package inscriptions;
 
 import java.util.Set;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Map;
 import java.util.HashMap;
 
@@ -23,8 +25,7 @@ public class Tournament implements Billable {
 // Tournament Management Information 
   private Set<Participant> participants = new HashSet<>();
   private List<Match> matches = new ArrayList<>();
-  private Map<Participant, Double /* Points */> points = new HashMap<>();
-  private Map<Integer /* Standing */, Participant > standings = new HashMap<>();
+  private Map<Participant, Double /* Points */> standings = new HashMap<>();
   private double tournamentIncome = 0.0; // in MAD
   
 
@@ -75,12 +76,10 @@ public class Tournament implements Billable {
 
 /// Registration Fee /////////////////////////////////////
 /// 
-  @Override
   public double getRegistrationFee() {
     return registrationFee;
   }
   
-  @Override
   public void setRegistrationFee(double registrationFee) {
     this.registrationFee = registrationFee;
   }
@@ -92,7 +91,7 @@ public class Tournament implements Billable {
 /// Is Open For Registration //////////////////////////////
 /// 
   public boolean isOpenForRegistration() {
-    return isOpenForRegistration;
+    return this.isOpenForRegistration;
   }
 
   public void setOpenForRegistration(boolean isOpenForRegistration) {
@@ -103,7 +102,7 @@ public class Tournament implements Billable {
 /// Has Finished ///////////////////////////////////////////
 /// 
   public boolean hasFinished() {
-    return hasFinished;
+    return this.hasFinished;
   }
 
   public void setHasFinished(boolean hasFinished) {
@@ -118,45 +117,44 @@ public class Tournament implements Billable {
 /// 
 
   public Set<Participant> getParticipants() {
-    return participants;
+    return this.participants;
   }
 
   public void setParticipants(Set<Participant> participants) {
     this.participants = participants;
   }
 
-  public void addParticipants(Set<Participant> participants) { //Add multiple participants
-    this.participants.addAll(participants);
+  @Override
+  public void register(Participant participant) {
+    this.participants.add(participant);
+    this.standings.put(participant, 0);
   }
 
   @Override
-  public void register(Participant participant) { //Add just one participant
-    this.participants.add(participant);
-  }
-
-  public void removeParticipant(Participant participant) {
+  public void cancelRegistration(Participant participant) {
     this.participants.remove(participant);
+    this.standings.remove(participant);
   }
 ////////////////////////////////////////////////////////////
 
 /// Matches management /////////////////////////////////////
 /// 
   public List<Match> getMatches() {
-    return matches;
+    return this.matches;
   }
 
   public void addMatch(Match match) {
     this.matches.add(match);
     if(match.secondOponent == null){
-      points.replace(match.firstOponent , points.get(match.firstOponent) + match.result);
+      standings.replace(match.firstOponent , standings.get(match.firstOponent) + match.result);
     }else{
       if(match.result == 0){
-        points.replace(match.firstOponent , points.get(match.firstOponent) + 1);
-        points.replace(match.secondOponent , points.get(match.secondOponent) + 1);
+        standings.replace(match.firstOponent , standings.get(match.firstOponent) + 1);
+        standings.replace(match.secondOponent , standings.get(match.secondOponent) + 1);
       }else if(result == 1){
-        points.replace(match.firstOponent , points.get(match.firstOponent) + 3);
+        standings.replace(match.firstOponent , standings.get(match.firstOponent) + 3);
       }else{
-        points.replace(match.secondOponent , points.get(match.secondOponent) + 3);
+        standings.replace(match.secondOponent , standings.get(match.secondOponent) + 3);
       }
     }
   }
@@ -165,23 +163,22 @@ public class Tournament implements Billable {
 /// Points management ///////////////////////////////////////
 /// 
   public double getParticipantPoints(Participant participant){
-    return points.get(participant);
+    return standings.get(participant);
   }
 /////////////////////////////////////////////////////////////
 
 /// Standing management /////////////////////////////////////
 /// 
   public Map<Integer, Participant> getStandings() {
-    return standings;
+    this.standings = Collections.max(standings,new StandingsSetter());
   }
 
-  public List<Participant> getTopStandings(int n) {
-    Participant[] topN = new Participant[n]; 
-    if (n > standings.size()) {
-      n = standings.size();
-    }
-    for(int i=0; i<n ; i++){
-      topN[i]=standings.get(i);
+  public Map<Participant, Double> getTopStandings(int n) {
+    Map<Participant, Double> topN = new LinkedHashMap<>();
+    int count = 0;
+    for (Map.Entry<Participant, Double> entry : standings.entrySet()) {
+      if (count++ == n) break;
+      topN.put(entry.getKey(), entry.getValue());
     }
     return topN;
   }
@@ -200,8 +197,8 @@ public class Tournament implements Billable {
   @Override 
   public double getTotalIncome(){
     int totalIncome=0;
-    for(Participant participant : participants){
-      totalIncome += participant.getBill(); 
+    for(Participant participant : this.participants){
+      totalIncome += participant.getBill(this.getRegistrationFee(), 30.0); 
     }
     return totalIncome;
   }
@@ -212,11 +209,11 @@ public class Tournament implements Billable {
   public String toString() {
     return "Tournament{" +
             "Tournament Name='" + tournamentName + '\'' +
-            ", Sport=" + sport.getSportName() +
+            ", Sport=" + sport.getName() +
             ", Max Participants=" + maxParticipants +
             ", Participants=" + participants.size() +
-            ", Standings=" + standings +
-            ", Matches=" + matches.size() +
+            ", Standings=" + this.standings +
+            ", Matches=" + this.matches.size() +
             ", Open For Registration=" + isOpenForRegistration +
             ", Has Finished=" + hasFinished +
             '}';
