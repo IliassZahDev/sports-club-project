@@ -1,9 +1,10 @@
 package inscriptions;
 
-public class Subscription {
+public class Subscription implements Billable {
   private String subscriptionName;
   private double subscriptionPrice;
   private int subscriptionDuration; // in months
+  private static double subscriptionsIncome = 0.0; // in MAD
 
   public Subscription(String subscriptionName, double subscriptionPrice, int subscriptionDuration) {
     this.subscriptionName = subscriptionName;
