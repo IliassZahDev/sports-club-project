@@ -2,7 +2,7 @@ package people;
 
 public class ExternalParticipant extends Person {
 	private String idCardNumber;
-	private String originClub;
+	String originClub;
 	
 	
 	public ExternalParticipant(String lastName, String firstName, String email, String idCardNumber, String originClub) {
@@ -11,22 +11,17 @@ public class ExternalParticipant extends Person {
 		this.originClub = originClub;
 	}
 
-
 	public String getIdCardNumber() {
 		return idCardNumber;
 	}
 
-	public String getOriginClub() {
-		return originClub;
-	}
+  @Override
+  public boolean equals(Object obj) {
+    if (obj == null) return false;
+    if (!(obj instanceof ExternalParticipant)) return false;
 
-	public void setIdCardNumber(String idCardNumber) {
-		this.idCardNumber = idCardNumber;
-	}
-
-	public void setOriginClub(String originClub) {
-		this.originClub = originClub;
-	}
-	
+    ExternalParticipant externalParticipant = (ExternalParticipant) obj;
+    return this.idCardNumber == (externalParticipant.idCardNumber);
+  }
 	
 }

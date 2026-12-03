@@ -1,39 +1,15 @@
 package people;
 
 public abstract class Person {
-	private String lastName;
-	private String firstName;
-	private String email;
+	String email;
+	String lastName;
+	String firstName;
 	
 	public Person(String lastName, String firstName, String email) {
 		this.lastName = lastName.toUpperCase();
-		this.firstName = firstName;
+		this.firstName = String.valueOf(firstName.charAt(0)).toUpperCase() + firstName.substring(1).toLowerCase();
 	}
 
-	public String getLastName() {
-		return this.lastName;
-	}
-	
-	public String getFirstName() {
-		return this.firstName;
-	}
-	
-	public String getEmail() {
-		return this.email;
-	}
-	
-	public void setLastName(String lastName) {
-		this.lastName = lastName;
-	}
-	
-	public void setFirstName(String firstName) {
-		this.firstName = firstName;
-	}
-	
-	public void setEmail(String email) {
-		this.email = email;
-	}
-	
 	@Override
 	public String toString() {
 		return lastName + " | " + firstName + " | email: " + email; 

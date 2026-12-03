@@ -4,44 +4,25 @@ import inscriptions.Subscription;
 import java.util.Date;
 
 public class Adherent extends ClubMember implements Member {
-	private Subscription subscription;
-	private Date subscriptionStartDate = new Date();
+	Subscription subscription;
+	private Date subscriptionStartDate;
+  static int adherentCount;
 	
 	public Adherent(String lastName, String firstName, String email, Subscription subscription) {
-		super(lastName, firstName, email);
+		super(lastName, firstName, email, "ADH", adherentCount++);
 		this.subscription = subscription;
-		super.setMembershipId(Integer.toString(++adherentCount));
-		super.setMembershipId("ADH" + super.getMembershipId());
-	}
-
-	public Subscription getSubscription() {
-		return subscription;
-	}
-	
-	public void setSubscription(Subscription subscription) {
-		this.subscription = subscription;
+    this.subscriptionStartDate = new Date();
 	}
 
 	public Date getSubscriptionStartDate() {
 		return subscriptionStartDate;
 	}
 
-	public void setSubscriptionStartDate(Date date){
-		this.subscriptionStartDate=null;
-	}
-
-	@Override 
-	public String getMemberName() {
-		return this.getFirstName() + " " + this.getLastName();
-	}
-
-	@Override
-	public String getMemberEmail() {
-		return this.getEmail();
-	}	
-
 	@Override
 	public void renewMembership(Object details) {// details : newSubscriptionType
+    if (!(details instanceof Subscription)) return;
+    
+    // Add excpetion : already has subscription
 		this.subscriptionStartDate = new Date();
 		this.subscription = (Subscription) details; 
 	}
