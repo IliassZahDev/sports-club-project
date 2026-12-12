@@ -6,58 +6,34 @@ import java.util.Set;
 import sports.Sport;
 
 public class Trainer extends ClubMember implements Member {
-	private Set<Sport> trainedSports = new HashSet<>();
+	Set<Sport> trainedSports = new HashSet<>();
 	private int salary;
-	private Date contractStartDate = new Date();
+	private Date contractStartDate;
 	private Date contractDuration;
+  static int trainerCount;
 
 	public Trainer(String lastName, String firstName, String email, Set<Sport> trainedSports, int salary) {
-		super(lastName, firstName, email);
+		super(lastName, firstName, email, "TRN", trainerCount++);
 		this.trainedSports = trainedSports;
 		this.salary = salary;
-		super.setMembershipId(Integer.toString(++trainerCount));
-		if(super.getMembershipId().length() < 5) {
-			super.setMembershipId(String.format("%05d", trainerCount));
-		}
-		super.setMembershipId("TRN" + super.getMembershipId());
+    this.contractStartDate = new Date();
 	}
 	
-	public Set<Sport> getTrainedSports() {
-		return trainedSports;
-	}
-	
-	public int getSalary() {
-		return salary;
-	}
-	
-		public Date getContractStartDate() {
-				return contractStartDate;
-		}
-	
-		public Date getContractDuration() {
-				return contractDuration;
-		}
-	
-	public void setTrainedSports(Set<Sport> trainedSports) {
-		this.trainedSports = trainedSports;
-	}
+  public int getSalary(){
+    return this.salary;
+  }
 
-	public void setSalary(int salary) {
-		this.salary = salary;
-	}
+  public Date getContractStartDate() {
+      return contractStartDate;
+  }
 
-	@Override
-	public String getMemberName() {
-		return this.getFirstName() + " " + this.getLastName();
-	}
-
-	@Override
-	public String getMemberEmail() {
-		return this.getEmail();
-	}
+  public Date getContractDuration() {
+      return contractDuration;
+  }
 
 	@Override
 	public void renewMembership(Object details) {// newSalary in MAD; extensionDuration in days
+    // exceptions
 		String[] parts =((String) details).split(";");
 		int newSalary = Integer.parseInt(parts[0]);
 		int extensionDurationInDays = Integer.parseInt(parts[1]);
@@ -68,7 +44,7 @@ public class Trainer extends ClubMember implements Member {
 
 	@Override 
 	public void cancelMembership(){
-		this.setSalary(0);
+		this.salary = 0;
 		this.contractStartDate = null;
 		this.contractDuration = null;
 	}

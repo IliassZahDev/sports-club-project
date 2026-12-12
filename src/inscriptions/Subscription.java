@@ -7,6 +7,7 @@ public class Subscription implements Billable {
   private String subscriptionName;
   private double subscriptionFee;
   private int subscriptionDuration; // in months
+  // subscribers count
   private static double subscriptionsIncome = 0.0; // in MAD
 
   public Subscription(String subscriptionName, double subscriptionFee, int subscriptionDuration) {

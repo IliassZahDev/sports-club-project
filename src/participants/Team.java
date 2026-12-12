@@ -26,4 +26,9 @@ public class Team implements Participant {
     return this.members;
   }
 
+  @Override
+  public String getName() {
+    return this.name;
+  }
+
 }

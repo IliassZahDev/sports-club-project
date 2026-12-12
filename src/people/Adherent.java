@@ -1,47 +1,30 @@
 package people;
 
 import inscriptions.Subscription;
+import participants.IndividualParticipant;
+
 import java.util.Date;
 
-public class Adherent extends ClubMember implements Member {
-	private Subscription subscription;
-	private Date subscriptionStartDate = new Date();
+public class Adherent extends ClubMember implements Member, IndividualParticipant {
+	Subscription subscription;
+	private Date subscriptionStartDate;
+  static int adherentCount;
 	
 	public Adherent(String lastName, String firstName, String email, Subscription subscription) {
-		super(lastName, firstName, email);
+		super(lastName, firstName, email, "ADH", adherentCount++);
 		this.subscription = subscription;
-		super.setMembershipId(Integer.toString(++adherentCount));
-		super.setMembershipId("ADH" + super.getMembershipId());
-	}
-
-	public Subscription getSubscription() {
-		return subscription;
-	}
-	
-	public void setSubscription(Subscription subscription) {
-		this.subscription = subscription;
+    this.subscriptionStartDate = new Date();
 	}
 
 	public Date getSubscriptionStartDate() {
 		return subscriptionStartDate;
 	}
 
-	public void setSubscriptionStartDate(Date date){
-		this.subscriptionStartDate=null;
-	}
-
-	@Override 
-	public String getMemberName() {
-		return this.getFirstName() + " " + this.getLastName();
-	}
-
-	@Override
-	public String getMemberEmail() {
-		return this.getEmail();
-	}	
-
 	@Override
 	public void renewMembership(Object details) {// details : newSubscriptionType
+    if (!(details instanceof Subscription)) return;
+
+    // Add excpetion : already has subscription
 		this.subscriptionStartDate = new Date();
 		this.subscription = (Subscription) details; 
 	}
@@ -51,5 +34,33 @@ public class Adherent extends ClubMember implements Member {
 		this.subscription = null;
 		this.subscriptionStartDate = null;
 	}
-	
+
+  @Override
+  public boolean equals(Object obj) {
+    if (obj == null) return false;
+    if (!(obj instanceof Adherent)) return false;
+
+    Adherent Adherent = (Adherent) obj;
+    return this.hashCode() == Adherent.hashCode();
+  }
+  
+  @Override
+  public int hashCode() {
+    return Integer.parseInt(this.getMembershipId().substring(3));
+  }
+
+  @Override
+  public int getDiscount() {
+    return 40;
+  }
+
+  @Override
+  public boolean isExternal() {
+    return false;
+  }
+
+  @Override
+  public String getName() {
+    return this.firstName + " " + this.lastName;
+  }
 }
