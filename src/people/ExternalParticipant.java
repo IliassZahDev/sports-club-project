@@ -1,6 +1,8 @@
 package people;
 
-public class ExternalParticipant extends Person {
+import participants.IndividualParticipant;
+
+public class ExternalParticipant extends Person implements IndividualParticipant {
 	private int idCardNumber;
 	String originClub;
 	
@@ -27,5 +29,20 @@ public class ExternalParticipant extends Person {
   public int hashCode() {
     return idCardNumber;
   }
+
+  @Override
+  public int getDiscount() {
+    return 0;
+  }
+
+  @Override
+  public boolean isExternal() {
+    return true;
+  }
 	
+  @Override
+  public String getName() {
+    return this.firstName + " " + this.lastName;
+  }
+
 }

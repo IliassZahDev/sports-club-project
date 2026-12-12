@@ -1,9 +1,11 @@
 package people;
 
 import inscriptions.Subscription;
+import participants.IndividualParticipant;
+
 import java.util.Date;
 
-public class Adherent extends ClubMember implements Member {
+public class Adherent extends ClubMember implements Member, IndividualParticipant {
 	Subscription subscription;
 	private Date subscriptionStartDate;
   static int adherentCount;
@@ -45,5 +47,20 @@ public class Adherent extends ClubMember implements Member {
   @Override
   public int hashCode() {
     return Integer.parseInt(this.getMembershipId().substring(3));
+  }
+
+  @Override
+  public int getDiscount() {
+    return 40;
+  }
+
+  @Override
+  public boolean isExternal() {
+    return false;
+  }
+
+  @Override
+  public String getName() {
+    return this.firstName + " " + this.lastName;
   }
 }

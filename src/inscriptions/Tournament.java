@@ -20,105 +20,58 @@ public class Tournament implements Billable {
   private String tournamentName;
   private Sport sport;
   private int maxParticipants;
-  private double registrationFee; // in MAD
+  private double registrationFeeMAD;
 
-// Tournament Status
+// Tournament Status TODO: add conditions to manage these attributes
   private boolean isOpenForRegistration=false;
   private boolean hasFinished=false;
 
-// Tournament Management Information 
-  private Set<Participant> participants = new HashSet<>();
+// Tournament Management Information
   private List<Match> matches = new ArrayList<>();
   private Map<Participant, Double /* Points */> standings = new HashMap<>();
   private double tournamentIncome = 0.0; // in MAD
   
 
 
-// Constructor/////////////////////////////////////////////////////////////////////////////////////////
-  public Tournament(String tournamentName, Sport sport, int maxParticipants, double registrationFee) {
+// Constructor
+  public Tournament(String tournamentName, Sport sport, int maxParticipants, double registrationFeeMAD) {
     this.tournamentName = tournamentName;
     this.sport = sport;
     this.maxParticipants = maxParticipants;
-    this.registrationFee = registrationFee;
+    this.registrationFeeMAD = registrationFeeMAD;
   }
-////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-
-// Tournament attributes getters and setters //////////////////////////////////////////////////////////
-
-/// Tournament Name ///////////////////////////////////// 
-///
+// Tournament attributes getters and setters
   public String getTournamentName() {
     return tournamentName;
   }
 
-  public void setTournamentName(String tournamentName) {
-    this.tournamentName = tournamentName;
-  }
-///////////////////////////////////////////////////////// 
-
-/// Sport ///////////////////////////////////////////////
-/// 
   public Sport getSport() {
     return sport;
   }
-  public void setSport(Sport sport) {
-    this.sport = sport;
-  }
-/////////////////////////////////////////////////////////
 
-/// Max Participants ////////////////////////////////////
-/// 
   public int getMaxParticipants() {
     return maxParticipants;
   }
 
   public void setMaxParticipants(int maxParticipants) {
+    // TODO only if registaration is open
     this.maxParticipants = maxParticipants;
   }
-//////////////////////////////////////////////////////////
-
-/// Registration Fee /////////////////////////////////////
-/// 
-  public double getRegistrationFee() {
-    return registrationFee;
+  public double getRegistrationFeeMAD() {
+    return registrationFeeMAD;
   }
-  
-  public void setRegistrationFee(double registrationFee) {
-    this.registrationFee = registrationFee;
-  }
-///////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Tournament status getters and setters
 
-// Tournament status getters and setters ///////////////////////////////////////////////////////////////
-
-/// Is Open For Registration //////////////////////////////
-/// 
   public boolean isOpenForRegistration() {
     return this.isOpenForRegistration;
   }
-
-  public void setOpenForRegistration(boolean isOpenForRegistration) {
-    this.isOpenForRegistration = isOpenForRegistration;
-  }
-////////////////////////////////////////////////////////////
-
-/// Has Finished ///////////////////////////////////////////
+  /// Has Finished
 /// 
   public boolean hasFinished() {
     return this.hasFinished;
   }
-
-  public void setHasFinished(boolean hasFinished) {
-    this.hasFinished = hasFinished;
-  }
-////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-
-// Tournament management information getters and setters ///////////////////////////////////////////////
-/// Participant management /////////////////////////////////
-/// 
+// Tournament management information getters and setters
 
   public Set<Participant> getParticipants() {
     return this.participants;
@@ -208,7 +161,7 @@ public class Tournament implements Billable {
   public double getTotalIncome(){
     int totalIncome=0;
     for(Participant participant : this.participants){
-      totalIncome += participant.getBill(this.getRegistrationFee(), 30.0); 
+      totalIncome += participant.getBill(this.getRegistrationFeeMAD(), 30.0); 
     }
     return totalIncome;
   }
