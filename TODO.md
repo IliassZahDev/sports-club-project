@@ -1,11 +1,11 @@
-## Generale bug fixing and fondamental methods definitions/overridings
+# Generale bug fixing and fondamental methods definitions/overridings
 
-# Bug fixing
+## Bug fixing
   - Clean the comments in Tournament class
   - In getStandings() you should use sort instead of max, and a list of entries instead of the hashMap itself as the firt argument of sort.
   - In Tournament class fix toString() methode
 
-# Methods definitions
+## Methods definitions
   - Tournament class:
     * getParticipants() should return a set of all participant of the tournament
     * Create functions that add (with score set to 0) and delete participants, they work only if the tournament is open for registration
