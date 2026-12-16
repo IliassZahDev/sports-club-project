@@ -27,6 +27,7 @@ public class Adherent extends ClubMember implements Member, IndividualParticipan
     // Add excpetion : already has subscription
 		this.subscriptionStartDate = new Date();
 		this.subscription = (Subscription) details; 
+    Subscription.subscriptionsIncome += this.subscription.getSubscriptionFee();
 	}
 
 	@Override
@@ -66,7 +67,8 @@ public class Adherent extends ClubMember implements Member, IndividualParticipan
 
   public void setSubscription(Subscription subscription) {
     this.subscription = subscription;
-    subscription.subscriptionsIncome += subscription.subscriptionFee;
+    Subscription.subscriptionsIncome += subscription.getSubscriptionFee();
+    subscription.adherentCount++;
   }
 
   @Override

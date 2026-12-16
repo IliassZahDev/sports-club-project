@@ -1,12 +1,10 @@
 package inscriptions;
 
-import participants.Participant;
-
 public class Subscription implements Billable {
-  String subscriptionName;
-  public double subscriptionFee;
-  int subscriptionDuration; // in months
-  // subscribers count
+  private final String subscriptionName;
+  private final double subscriptionFee;
+  private final int subscriptionDuration; // in months
+  public int adherentCount = 0; 
   public static double subscriptionsIncome = 0.0; // in MAD
 
   public Subscription(String subscriptionName, double subscriptionFee, int subscriptionDuration) {
@@ -29,8 +27,15 @@ public class Subscription implements Billable {
     return subscriptionsIncome;
   }
 
-  @Override
-  public double getBill(Participant participant, double subscriptionFee, int reductionPercentage) {
-    return subscriptionFee;
+  public String getSubscriptionName() {
+      return subscriptionName;
+  }
+
+  public double getSubscriptionFee() {
+      return subscriptionFee;
+  }
+
+  public int getSubscriptionDuration() {
+      return subscriptionDuration;
   }
 }

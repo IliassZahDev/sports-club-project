@@ -71,7 +71,6 @@ public class Tournament implements Billable {
     return this.isOpenForRegistration;
   }
 
-/// Has Finished 
   public boolean hasFinished() {
     return this.hasFinished;
   }
@@ -110,18 +109,18 @@ public class Tournament implements Billable {
     if(opponentParticipant == null){
       standings.replace(participant , standings.get(participant) + match.result);
     }else{
-        switch (match.result) {
-            case 0:
-                standings.replace(participant , standings.get(participant) + 1);
-                standings.replace(opponentParticipant , standings.get(opponentParticipant) + 1);
-                break;
-            case 1:
-                standings.replace(participant , standings.get(participant) + 3);
-                break;
-            default:
-                standings.replace(opponentParticipant , standings.get(opponentParticipant) + 3);
-                break;
-        }
+      switch (match.result) {
+        case 0:
+            standings.replace(participant , standings.get(participant) + 1);
+            standings.replace(opponentParticipant , standings.get(opponentParticipant) + 1);
+            break;
+        case 1:
+            standings.replace(participant , standings.get(participant) + 3);
+            break;
+        default:
+            standings.replace(opponentParticipant , standings.get(opponentParticipant) + 3);
+            break;
+      }
     }
   }
  
@@ -136,26 +135,23 @@ public class Tournament implements Billable {
     return L;
   }
 
-  @Override
-  public double getBill(Participant participant, double registrationFee, int reductionPercentage){
-    double bill = registrationFee;
-    if(participant instanceof Adherent){
-      bill += registrationFee;
-      bill -= (bill * reductionPercentage / 100);
+  public double getBill(Participant participant){
+    double bill = this.registrationFeeMAD;
+    if(participant instanceof Adherent adherent){
+      bill -= (bill * adherent.getDiscount() / 100);
     }
 
-    if(participant instanceof ExternalParticipant){
-      bill -= (bill * reductionPercentage / 100);
+    if(participant instanceof ExternalParticipant externalParticipant){
+      bill -= (bill * externalParticipant.getDiscount() / 100);
     }
 
     if(participant instanceof Team team){
       for(Participant member : team.getMembers()){
-        if(member instanceof Adherent){
-          bill += registrationFee;
-          bill -= (bill * reductionPercentage / 100);
+        if(member instanceof Adherent adherent){
+          bill -= (bill * adherent.getDiscount() / 100);
         }
-        if(member instanceof ExternalParticipant){
-          bill -= (bill * reductionPercentage / 100);
+        if(member instanceof ExternalParticipant externalParticipant){
+          bill -= (bill * externalParticipant.getDiscount() / 100);
         }
       }
     }
@@ -166,8 +162,8 @@ public class Tournament implements Billable {
   @Override 
   public double getTotalIncome(){
     int totalIncome=0;
-    for(Participant participant : this.standings.keySet()){
-      totalIncome += getBill(participant, this.getRegistrationFeeMAD(), 30); 
+    for(Participant participant : this.getParticipants()){
+      totalIncome += getBill(participant);
     }
     return totalIncome;
   }
