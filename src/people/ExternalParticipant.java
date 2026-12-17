@@ -1,5 +1,6 @@
 package people;
 
+import inscriptions.Tournament;
 import participants.IndividualParticipant;
 
 public class ExternalParticipant extends Person implements IndividualParticipant {
@@ -43,6 +44,19 @@ public class ExternalParticipant extends Person implements IndividualParticipant
   @Override
   public String getName() {
     return this.firstName + " " + this.lastName;
+  }
+
+  @Override
+  public void addToTournament(Tournament t) {
+      if(t.getSport().isIndividual() && t.isOpenForRegistration()){
+        t.register(this);
+      }
+  }
+
+  @Override
+  public void RemoveFromTournament(Tournament t) {
+    if(!t.isOpenForRegistration()) return;
+    t.cancelRegistration(this);
   }
 
 }

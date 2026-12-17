@@ -1,13 +1,13 @@
 package people;
 
 import inscriptions.Subscription;
+import inscriptions.Tournament;
+import java.util.Date;
 import participants.IndividualParticipant;
 
-import java.util.Date;
-
 public class Adherent extends ClubMember implements Member, IndividualParticipant {
-	Subscription subscription;
-	private Date subscriptionStartDate;
+	public Subscription subscription;
+	public Date subscriptionStartDate;
   static int adherentCount;
 	
 	public Adherent(String lastName, String firstName, String email, Subscription subscription) {
@@ -27,6 +27,7 @@ public class Adherent extends ClubMember implements Member, IndividualParticipan
     // Add excpetion : already has subscription
 		this.subscriptionStartDate = new Date();
 		this.subscription = (Subscription) details; 
+    Subscription.subscriptionsIncome += this.subscription.getSubscriptionFee();
 	}
 
 	@Override
@@ -62,5 +63,24 @@ public class Adherent extends ClubMember implements Member, IndividualParticipan
   @Override
   public String getName() {
     return this.firstName + " " + this.lastName;
+  }
+
+  public void setSubscription(Subscription subscription) {
+    this.subscription = subscription;
+    Subscription.subscriptionsIncome += subscription.getSubscriptionFee();
+    subscription.adherentCount++;
+  }
+
+  @Override
+  public void addToTournament(Tournament t) {
+      if(t.getSport().isIndividual() && t.isOpenForRegistration()){
+        t.register(this);
+      }
+  }
+
+  @Override
+  public void RemoveFromTournament(Tournament t) {
+    if(!t.isOpenForRegistration()) return;
+    t.cancelRegistration(this);
   }
 }

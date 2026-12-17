@@ -1,7 +1,9 @@
 package participants;
 
+import inscriptions.Tournament;
+
 public interface Participant {
-  // addToTournament()
-  // RemoveFromTournament()
+  public void  addToTournament(Tournament tournament);
+  public void RemoveFromTournament(Tournament tournament);
   public String getName();
 }
