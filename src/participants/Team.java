@@ -1,7 +1,8 @@
 package participants;
 
-import java.util.Set;
+import inscriptions.Tournament;
 import java.util.HashSet;
+import java.util.Set;
 
 public class Team implements Participant {
 
@@ -30,5 +31,20 @@ public class Team implements Participant {
   public String getName() {
     return this.name;
   }
+
+  @Override
+  public void addToTournament(Tournament t) {
+      if(!t.getSport().isIndividual() && t.isOpenForRegistration()){
+        t.register(this);
+      }
+  }
+
+  @Override
+  public void RemoveFromTournament(Tournament t) {
+    if(!t.isOpenForRegistration()) return;
+    t.cancelRegistration(this);
+  }
+
+  
 
 }

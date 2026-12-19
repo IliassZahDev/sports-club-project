@@ -1,10 +1,8 @@
 package inscriptions;
 
-import java.util.Map.Entry;
-
-import participants.Participant;
-
 import java.util.Comparator;
+import java.util.Map.Entry;
+import participants.Participant;
 
 public class StandingsSetter implements Comparator<Entry<Participant, Integer>>{
 	@Override
