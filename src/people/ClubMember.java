@@ -1,7 +1,7 @@
 package people;
 
 public abstract class ClubMember extends Person {
-  private String membershipId;
+  private final String membershipId;
 
   public ClubMember(String lastName, String firstName, String email, String membershipType, int count) {
     super(lastName, firstName, email);

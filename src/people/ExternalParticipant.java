@@ -4,9 +4,8 @@ import inscriptions.Tournament;
 import participants.IndividualParticipant;
 
 public class ExternalParticipant extends Person implements IndividualParticipant {
-	private int idCardNumber;
+	private final int idCardNumber;
 	String originClub;
-	
 	
 	public ExternalParticipant(String lastName, String firstName, String email, int idCardNumber, String originClub) {
 		super(lastName, firstName, email);
