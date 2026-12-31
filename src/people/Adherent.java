@@ -13,6 +13,7 @@ public class Adherent extends ClubMember implements Member, IndividualParticipan
 	public Adherent(String lastName, String firstName, String email, Subscription subscription) {
 		super(lastName, firstName, email, "ADH", adherentCount++);
 		this.subscription = subscription;
+    Subscription.subscriptionsIncome += this.subscription.getSubscriptionFee();
     this.subscriptionStartDate = new Date();
 	}
 
@@ -63,12 +64,6 @@ public class Adherent extends ClubMember implements Member, IndividualParticipan
   @Override
   public String getName() {
     return this.firstName + " " + this.lastName;
-  }
-
-  public void setSubscription(Subscription subscription) {
-    this.subscription = subscription;
-    Subscription.subscriptionsIncome += subscription.getSubscriptionFee();
-    subscription.adherentCount++;
   }
 
   @Override

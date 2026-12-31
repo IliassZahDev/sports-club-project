@@ -52,42 +52,42 @@ If the table is complicated we can print standered tables like the following:
 We will create a class called Club, its the class that holds all the **data** and **functionnalities** of our app.
 
 * Static Attributes and Methods :
-  - <mark>sports</mark> set : here we add all sports that we can use after in tournaments, formations, etc. Along with it we need those functions :
+  - <mark>Iliass</mark> <mark>sports</mark> set : here we add all sports that we can use after in tournaments, formations, etc. Along with it we need those functions :
     - [ ] ***printSports()*** that prints all sports in the set in the console in cool formated way [see how](#print-instructions).
     - [ ] ***addSport(Sport)*** it adds a sport to the set and return true if it was allready existing and false if not.
     - [ ] ***getSportByName(name)*** it searches in the set by the name and returns the corespondant sport.
   
-  - <mark>adherents</mark> set : here we add all our adherents. Along with it we need those functions :
+  - <mark>Adam</mark> <mark>adherents</mark> set : here we add all our adherents. Along with it we need those functions :
     - [ ] ***printAdherents()*** that prints all adherents in the set in the console in cool formated way [see how](#print-instructions).
     - [ ] ***addAdherent(Adherent)*** it adds an adherent to the set.
     - [ ] ***getAdherentById(id)*** it searches in the set by the id and returns the corespondant adherent.
     - [ ] ***addToFormation(Adherent, Formation)*** it adds the adherent to set of beneficiaries of the formation.
   
-  - <mark>externals</mark> set : here we add all our external participants. Along with it we need those functions :
+  - <mark>Adam</mark> <mark>externals</mark> set : here we add all our external participants. Along with it we need those functions :
     - [ ] ***printExternals()*** that prints all externals in the set in the console in cool formated way [see how](#print-instructions).
     - [ ] ***addExternal(ExternalParticipant)*** it adds an external to the set.
   
-  - <mark>trainers</mark> set : here we add all our trainers. Along with it we need those functions :
+  - <mark>Adam</mark> <mark>trainers</mark> set : here we add all our trainers. Along with it we need those functions :
     - [ ] ***printTrainers()*** that prints all externals in the set in the console in cool formated way [see how](#print-instructions).
     - [ ] ***addTrainer(Trainer)*** it adds a trainer to the set.
     - [ ] ***getTrainerById(id)*** it searches in the set by the id and returns the corespondant trainer.
 
-  - <mark>teams</mark> set : here we add all our teams. Along with it we need those functions :
+  - <mark>Iliass</mark> <mark>teams</mark> set : here we add all our teams. Along with it we need those functions :
     - [ ] ***printTeams()*** that prints all teams in the set in the console in cool formated way [see how](#print-instructions).
     - [ ] ***addTeam(Team)*** it adds a team to the set.
     - [ ] ***getTeamById(name)*** it searches in the set by the name and returns the corespondant team.
   
-  - <mark>formations</mark> set : here we add all our formations. Along with it we need those functions :
+  - <mark>Iliass</mark> <mark>formations</mark> set : here we add all our formations. Along with it we need those functions :
     - [ ] ***printFormations()*** that prints all formations in the set in the console in cool formated way [see how](#print-instructions).
     - [ ] ***addFormation(Formation)*** it adds a formation to the set.
     - [ ] ***getFormationByName(name)*** it searches in the set by the name and returns the corespondant formation.
   
-  - <mark>subscriptions</mark> set : here we add all our subscriptions. Along with it we need those functions :
+  - <mark>Adam</mark> <mark>subscriptions</mark> set : here we add all our subscriptions. Along with it we need those functions :
     - [ ] ***printSubscriptions()*** that prints all subscriptions in the set in the console in cool formated way [see how](#print-instructions).
     - [ ] ***addSubscription(Subscription)*** it adds a subscription to the set.
     - [ ] ***getSubscriptionByName(name)*** it searches in the set by the name and returns the corespondant subscription.
 
-  - <mark>tournaments</mark> set : here we add all our tournaments. Along with it we need those functions :
+  - <mark>Iliass</mark> <mark>tournaments</mark> set : here we add all our tournaments. Along with it we need those functions :
     - [ ] ***printTournaments()*** that prints all tournaments in the set in the console in cool formated way [see how](#print-instructions).
     - [ ] ***addTournament(Tournament)*** it adds a tournament to the set.
     - [ ] ***getTournamentByName(name)*** it searches in the set by the name and returns the corespondant tournaments.
@@ -117,3 +117,7 @@ Choisissez le numero de l'option voulu
 ```
 
 The Console class has all methods that handles the flow of options
+
+## Exceptions
+  * NotFoundException <mark>Iliass</mark>
+  * SubscriptionExceededException <mark>Adam</mark>
