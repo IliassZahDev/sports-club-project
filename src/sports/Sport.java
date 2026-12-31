@@ -1,8 +1,8 @@
 package sports;
 
 public abstract class Sport {
-  private int id;
-	private String name;
+  private final int id;
+	private final String name;
   static int currentCode;
 
 	public Sport(String name) {
@@ -13,6 +13,10 @@ public abstract class Sport {
 	public String getName() {
 		return name;
 	}
+
+  public int getID() {
+    return id;
+  }
 	
 	@Override
 	public String toString() {

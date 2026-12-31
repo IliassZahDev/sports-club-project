@@ -1,7 +1,7 @@
 package sports;
 
 public class IndividualSport extends Sport {
-	private boolean requiresOpponent;
+	private final boolean requiresOpponent;
 	
 	public IndividualSport(String name, boolean requiresOpponent) {
 		super(name);

@@ -1,8 +1,8 @@
 package sports;
 
 public class CollectiveSport extends Sport {
-	private int minPlayers;
-	private int maxPlayers;
+	private final int minPlayers;
+	private final int maxPlayers;
 	
 	public CollectiveSport(String name, int minPlayers, int maxPlayers) {
 		super(name);

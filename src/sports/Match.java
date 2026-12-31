@@ -3,9 +3,9 @@ package sports;
 import participants.Participant;
 
 public class Match {
-  private Sport sport;
-  private Participant participant;
-  private Participant opponentParticipant;
+  private final Sport sport;
+  private final Participant participant;
+  private final Participant opponentParticipant;
   public int result;
 
   public Match(Sport sport, Participant participant, int result) {
@@ -15,6 +15,7 @@ public class Match {
     // if (individualSport.requiresOpponent()) throw
     this.sport = sport;
     this.participant = participant;
+    this.opponentParticipant = null;
     this.result = result;
   }
   public Match(Sport sport, Participant participant, Participant opponentParticipant, int result) {
