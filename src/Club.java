@@ -35,8 +35,26 @@ public class Club {
 
 //-----------------------------------------------------------------------------------------------------------
 // Adherents
-  public void addAdherent(Adherent adherent) {
-    adherents.add(adherent);
+  public void addAdherent(Adherent adherent) throws IOException {
+    if (adherents.add(adherent)) {
+      DataHandler.addAdherent(adherent);
+    }
+  }
+
+  public void removeAdherent(Adherent adherent) throws IOException {
+    if (adherents.remove(adherent)) {
+      DataHandler.removeAdherent(adherent);
+    }
+  }
+
+  public void renewSubscription(Adherent adherent, Subscription subscription) throws IOException {
+    adherent.renewMembership(subscription);
+    DataHandler.updateAdherent(adherent);
+  }
+
+  public void cancelSubscription(Adherent adherent) throws IOException {
+    adherent.cancelMembership();
+    DataHandler.updateAdherent(adherent);
   }
 
   public Adherent getAdherentById(String id) {
