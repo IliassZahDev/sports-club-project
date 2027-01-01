@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.Set;
 import participants.Team;
 import people.Adherent;
+import people.ClubMember;
 import people.ExternalParticipant;
 import people.Trainer;
 import sports.Sport;
@@ -58,10 +59,7 @@ public class Club {
   }
 
   public Adherent getAdherentById(String id) {
-    for (Adherent adherent : adherents) {
-      if (adherent.getMembershipId().equals(id)) return adherent;
-    }
-    return null;
+    return getMemberById(adherents, id);
   }
 
   public void addToFormation(Adherent adherent, Formation formation) throws SubscriptionExceededException {
@@ -98,10 +96,7 @@ public class Club {
   }
 
   public Trainer getTrainerById(String id) {
-    for (Trainer trainer : trainers) {
-      if (trainer.getMembershipId().equals(id)) return trainer;
-    }
-    return null;
+    return getMemberById(trainers, id);
   }
 
   public void printTrainers() {
@@ -129,6 +124,23 @@ public class Club {
     for (Subscription subscription : subscriptions) {
       System.out.printf("%-15s | %-10s | %s%n", subscription.getSubscriptionName(), subscription.getSubscriptionFee(), subscription.getSubscriptionDuration());
     }
+  }
+
+//-----------------------------------------------------------------------------------------------------------
+// General functions
+  private <T extends ClubMember> T getMemberById(Set<T> members, String id) {
+    for (T member : members) {
+      if (member.getMembershipId().equals(id)) return member;
+    }
+    return null;
+  }
+
+  public double clubIncome() {
+    double income = Subscription.subscriptionsIncome;
+    for (Tournament tournament : tournaments) {
+      income += tournament.getTotalIncome();
+    }
+    return income;
   }
 
 }
