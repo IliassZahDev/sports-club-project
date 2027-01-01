@@ -2,10 +2,11 @@ package people;
 
 import inscriptions.Subscription;
 import inscriptions.Tournament;
+import java.util.Calendar;
 import java.util.Date;
 import participants.IndividualParticipant;
 
-public class Adherent extends ClubMember implements Member, IndividualParticipant {
+public class Adherent extends ClubMember implements Member<Subscription>, IndividualParticipant {
 	public Subscription subscription;
 	public Date subscriptionStartDate;
   static int adherentCount;
@@ -17,17 +18,34 @@ public class Adherent extends ClubMember implements Member, IndividualParticipan
     this.subscriptionStartDate = new Date();
 	}
 
+  public Adherent(String id, String lastName, String firstName, String email, Subscription subscription, Date subscriptionStartDate) {
+    super(lastName, firstName, email, "ADH", Integer.parseInt(id.substring(3)));
+    this.subscription = subscription;
+    this.subscriptionStartDate = subscriptionStartDate;
+    if (subscription != null) Subscription.subscriptionsIncome += subscription.getSubscriptionFee();
+    adherentCount = Math.max(adherentCount, this.hashCode() + 1);
+  }
+
 	public Date getSubscriptionStartDate() {
 		return subscriptionStartDate;
 	}
 
+  public boolean isSubscriptionExpired() {
+    if (this.subscription == null) return true;
+
+    Calendar endDate = Calendar.getInstance();
+    endDate.setTime(this.subscriptionStartDate);
+    endDate.add(Calendar.MONTH, this.subscription.getSubscriptionDuration());
+    return new Date().after(endDate.getTime());
+  }
+
 	@Override
-	public void renewMembership(Object details) {// details : newSubscriptionType
-    if (!(details instanceof Subscription)) return;
+	public void renewMembership(Subscription subscription) {// details : newSubscriptionType
+    if (subscription == null) return;
 
     // Add excpetion : already has subscription
 		this.subscriptionStartDate = new Date();
-		this.subscription = (Subscription) details; 
+		this.subscription = subscription; 
     Subscription.subscriptionsIncome += this.subscription.getSubscriptionFee();
 	}
 
