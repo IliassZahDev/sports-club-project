@@ -19,6 +19,10 @@ public class Trainer extends ClubMember implements Member {
     this.contractStartDate = new Date();
 	}
 	
+  public String getName() {
+    return this.firstName + " " + this.lastName;
+  }
+
   public int getSalary(){
     return this.salary;
   }

@@ -27,4 +27,81 @@ public class Club {
     // DataHandler.getAdherents(adherents);
   }
 
+//-----------------------------------------------------------------------------------------------------------
+// Adherents
+  public void addAdherent(Adherent adherent) {
+    adherents.add(adherent);
+  }
+
+  public Adherent getAdherentById(String id) {
+    for (Adherent adherent : adherents) {
+      if (adherent.getMembershipId().equals(id)) return adherent;
+    }
+    return null;
+  }
+
+  public void addToFormation(Adherent adherent, Formation formation) {
+    formation.addBeneficiary(adherent);
+  }
+
+  public void printAdherents() {
+    System.out.printf("%-10s | %s%n", "id", "name");
+    for (Adherent adherent : adherents) {
+      System.out.printf("%-10s | %s%n", adherent.getMembershipId(), adherent.getName());
+    }
+  }
+
+//-----------------------------------------------------------------------------------------------------------
+// Externals
+  public void addExternal(ExternalParticipant external) {
+    externals.add(external);
+  }
+
+  public void printExternals() {
+    System.out.printf("%-10s | %s%n", "id card", "name");
+    for (ExternalParticipant external : externals) {
+      System.out.printf("%-10s | %s%n", external.getIdCardNumber(), external.getName());
+    }
+  }
+
+//-----------------------------------------------------------------------------------------------------------
+// Trainers
+  public void addTrainer(Trainer trainer) {
+    trainers.add(trainer);
+  }
+
+  public Trainer getTrainerById(String id) {
+    for (Trainer trainer : trainers) {
+      if (trainer.getMembershipId().equals(id)) return trainer;
+    }
+    return null;
+  }
+
+  public void printTrainers() {
+    System.out.printf("%-10s | %s%n", "id", "name");
+    for (Trainer trainer : trainers) {
+      System.out.printf("%-10s | %s%n", trainer.getMembershipId(), trainer.getName());
+    }
+  }
+
+//-----------------------------------------------------------------------------------------------------------
+// Subscriptions
+  public void addSubscription(Subscription subscription) {
+    subscriptions.add(subscription);
+  }
+
+  public Subscription getSubscriptionByName(String name) {
+    for (Subscription subscription : subscriptions) {
+      if (subscription.getSubscriptionName().equals(name)) return subscription;
+    }
+    return null;
+  }
+
+  public void printSubscriptions() {
+    System.out.printf("%-15s | %-10s | %s%n", "name", "fee (MAD)", "duration (months)");
+    for (Subscription subscription : subscriptions) {
+      System.out.printf("%-15s | %-10s | %s%n", subscription.getSubscriptionName(), subscription.getSubscriptionFee(), subscription.getSubscriptionDuration());
+    }
+  }
+
 }
