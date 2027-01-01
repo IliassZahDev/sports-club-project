@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 import sports.Sport;
 
-public class Trainer extends ClubMember implements Member {
+public class Trainer extends ClubMember implements Member<String> {
 	Set<Sport> trainedSports = new HashSet<>();
 	private int salary;
 	private Date contractStartDate;
@@ -36,9 +36,9 @@ public class Trainer extends ClubMember implements Member {
   }
 
 	@Override
-	public void renewMembership(Object details) {// newSalary in MAD; extensionDuration in days
+	public void renewMembership(String details) {// newSalary in MAD; extensionDuration in days
     // exceptions
-		String[] parts =((String) details).split(";");
+		String[] parts = details.split(";");
 		int newSalary = Integer.parseInt(parts[0]);
 		int extensionDurationInDays = Integer.parseInt(parts[1]);
 		this.salary = newSalary;

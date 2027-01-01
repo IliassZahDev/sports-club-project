@@ -5,7 +5,7 @@ import inscriptions.Tournament;
 import java.util.Date;
 import participants.IndividualParticipant;
 
-public class Adherent extends ClubMember implements Member, IndividualParticipant {
+public class Adherent extends ClubMember implements Member<Subscription>, IndividualParticipant {
 	public Subscription subscription;
 	public Date subscriptionStartDate;
   static int adherentCount;
@@ -22,12 +22,12 @@ public class Adherent extends ClubMember implements Member, IndividualParticipan
 	}
 
 	@Override
-	public void renewMembership(Object details) {// details : newSubscriptionType
-    if (!(details instanceof Subscription)) return;
+	public void renewMembership(Subscription subscription) {// details : newSubscriptionType
+    if (subscription == null) return;
 
     // Add excpetion : already has subscription
 		this.subscriptionStartDate = new Date();
-		this.subscription = (Subscription) details; 
+		this.subscription = subscription; 
     Subscription.subscriptionsIncome += this.subscription.getSubscriptionFee();
 	}
 
