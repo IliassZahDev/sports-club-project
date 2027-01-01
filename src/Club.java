@@ -1,7 +1,10 @@
 
+import data.DataHandler;
 import exceptions.SubscriptionExceededException;
 import inscriptions.Subscription;
 import inscriptions.Tournament;
+import java.io.IOException;
+import java.text.ParseException;
 import java.util.HashSet;
 import java.util.Set;
 import participants.Team;
@@ -22,10 +25,12 @@ public class Club {
   Set<Formation> formations = new HashSet<>();
   Set<Tournament> tournaments = new HashSet<>();
 
-  public Club(String clubName) {
+  public Club(String clubName) throws IOException, ParseException {
     this.clubName = clubName;
-    // get adherent data from file
-    // DataHandler.getAdherents(adherents);
+    addSubscription(new Subscription("Mensuel", 200, 1));
+    addSubscription(new Subscription("Trimestriel", 500, 3));
+    addSubscription(new Subscription("Annuel", 1800, 12));
+    DataHandler.getAdherents(adherents, subscriptions);
   }
 
 //-----------------------------------------------------------------------------------------------------------

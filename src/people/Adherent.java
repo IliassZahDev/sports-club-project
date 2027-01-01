@@ -18,6 +18,14 @@ public class Adherent extends ClubMember implements Member<Subscription>, Indivi
     this.subscriptionStartDate = new Date();
 	}
 
+  public Adherent(String id, String lastName, String firstName, String email, Subscription subscription, Date subscriptionStartDate) {
+    super(lastName, firstName, email, "ADH", Integer.parseInt(id.substring(3)));
+    this.subscription = subscription;
+    this.subscriptionStartDate = subscriptionStartDate;
+    if (subscription != null) Subscription.subscriptionsIncome += subscription.getSubscriptionFee();
+    adherentCount = Math.max(adherentCount, this.hashCode() + 1);
+  }
+
 	public Date getSubscriptionStartDate() {
 		return subscriptionStartDate;
 	}

@@ -5,11 +5,11 @@ import people.ExternalParticipant;
 import people.Trainer;
 
 public class Main {
-  static Club club = new Club("ASEDS club");
+  static Club club;
   static Scanner sc = new Scanner(System.in);
 
   public static void main(String[] args) throws Exception {
-
+    club = new Club("ASEDS club");
     int option;
 
     do {
