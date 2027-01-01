@@ -39,7 +39,7 @@ public class Trainer extends ClubMember implements Member {
 		int extensionDurationInDays = Integer.parseInt(parts[1]);
 		this.salary = newSalary;
 		this.contractStartDate = new Date();
-		this.contractDuration = new Date(this.contractStartDate.getTime() + extensionDurationInDays * 24 * 60 * 60 * 1000);
+		this.contractDuration = new Date(this.contractStartDate.getTime() + extensionDurationInDays * 24L * 60 * 60 * 1000);
 	}
 
 	@Override 

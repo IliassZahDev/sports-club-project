@@ -22,14 +22,13 @@ public class Tournament implements Billable {
   private int maxParticipants;
   private double registrationFeeMAD;
 
-// Tournament Status TODO: add conditions to manage these attributes
-  private boolean isOpenForRegistration=false;
+// Tournament Status
+  private boolean isOpenForRegistration=true;
   private boolean hasFinished=false;
 
 // Tournament Management Information
   private List<Match> matches = new ArrayList<>();
   private Map<Participant, Integer /* Points */> standings = new HashMap<>();
-  private double tournamentIncome = 0.0; // in MAD
   
 
 
@@ -75,6 +74,15 @@ public class Tournament implements Billable {
     return this.hasFinished;
   }
 
+  public void closeRegistration() {
+    this.isOpenForRegistration = false;
+  }
+
+  public void finish() {
+    this.isOpenForRegistration = false;
+    this.hasFinished = true;
+  }
+
 //-----------------------------------------------------------------------------------------------------------
 // Tournament management information getters and setters
 
@@ -99,7 +107,7 @@ public class Tournament implements Billable {
   }
 
   public void addMatch(Match match) {
-    if (!this.sport.equals(match.getSport()) || !this.hasFinished) return;
+    if (!this.sport.equals(match.getSport()) || this.hasFinished || this.isOpenForRegistration) return;
 
     this.matches.add(match);
 
@@ -146,13 +154,9 @@ public class Tournament implements Billable {
     }
 
     if(participant instanceof Team team){
+      bill = 0;
       for(Participant member : team.getMembers()){
-        if(member instanceof Adherent adherent){
-          bill -= (bill * adherent.getDiscount() / 100);
-        }
-        if(member instanceof ExternalParticipant externalParticipant){
-          bill -= (bill * externalParticipant.getDiscount() / 100);
-        }
+        bill += getBill(member);
       }
     }
     return bill;
@@ -161,7 +165,7 @@ public class Tournament implements Billable {
 
   @Override 
   public double getTotalIncome(){
-    int totalIncome=0;
+    double totalIncome=0;
     for(Participant participant : this.getParticipants()){
       totalIncome += getBill(participant);
     }

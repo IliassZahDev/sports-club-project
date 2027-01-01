@@ -1,5 +1,5 @@
+import java.util.HashSet;
 import java.util.Set;
-
 import people.Adherent;
 import people.Trainer;
 import sports.Sport;
@@ -8,7 +8,7 @@ public class Formation {
 
   String name;
   private Sport sport;
-  private Set<Adherent> beneficiaries;
+  private Set<Adherent> beneficiaries = new HashSet<>();
   Trainer coach;
 
   public Formation(String name, Sport sport) {

@@ -1,17 +1,13 @@
 
+import inscriptions.Subscription;
+import inscriptions.Tournament;
+import java.util.HashSet;
+import java.util.Set;
+import participants.Team;
 import people.Adherent;
 import people.ExternalParticipant;
 import people.Trainer;
-
-import participants.Team;
-
 import sports.Sport;
-
-import inscriptions.Subscription;
-import inscriptions.Tournament;
-
-import java.util.Set;
-import java.util.HashSet;
 
 public class Club {
   final String clubName;
