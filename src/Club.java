@@ -1,4 +1,5 @@
 
+import exceptions.SubscriptionExceededException;
 import inscriptions.Subscription;
 import inscriptions.Tournament;
 import java.util.HashSet;
@@ -40,7 +41,10 @@ public class Club {
     return null;
   }
 
-  public void addToFormation(Adherent adherent, Formation formation) {
+  public void addToFormation(Adherent adherent, Formation formation) throws SubscriptionExceededException {
+    if (adherent.isSubscriptionExpired()) {
+      throw new SubscriptionExceededException("The subscription of " + adherent.getName() + " has expired");
+    }
     formation.addBeneficiary(adherent);
   }
 

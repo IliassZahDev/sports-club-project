@@ -2,6 +2,7 @@ package people;
 
 import inscriptions.Subscription;
 import inscriptions.Tournament;
+import java.util.Calendar;
 import java.util.Date;
 import participants.IndividualParticipant;
 
@@ -20,6 +21,15 @@ public class Adherent extends ClubMember implements Member<Subscription>, Indivi
 	public Date getSubscriptionStartDate() {
 		return subscriptionStartDate;
 	}
+
+  public boolean isSubscriptionExpired() {
+    if (this.subscription == null) return true;
+
+    Calendar endDate = Calendar.getInstance();
+    endDate.setTime(this.subscriptionStartDate);
+    endDate.add(Calendar.MONTH, this.subscription.getSubscriptionDuration());
+    return new Date().after(endDate.getTime());
+  }
 
 	@Override
 	public void renewMembership(Subscription subscription) {// details : newSubscriptionType
