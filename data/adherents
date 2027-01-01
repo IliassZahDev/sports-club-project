@@ -1,1 +1,1 @@
-id FirstName LastName email subscriptionName subscriptionStartDate(jj-MM-yyy)
+id;FirstName;LastName;email;subscriptionName;subscriptionStartDate(dd-mm-yyyy)
